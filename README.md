@@ -173,11 +173,55 @@ Proiectul inițial conține un singur test, pentru lista studenților. Acest tes
 
 ### Rezultatele verificărilor
 
-Versiunile Python și Django utilizate: *De completat.*
+Versiunile Python și Django utilizate: Python 3.15.2, Django 5.2.19
 
-Rezultatul executării testelor automate: *De completat cu rezultatul obținut.*
+Rezultatul executării testelor automate:
+curl -i http://127.0.0.1:8000/api/students/
+Dovezi pentru cele cinci cereri din tabel: 
+HTTP/1.1 200 OK
+Date: Sat, 28 Nov 2026 15:46:23 GMT
+Server: WSGIServer CPython/3.15.2
+Content-Type: application/json
+X-Frame-Options: DENY
+Content-Length: 140
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
 
-Dovezi pentru cele cinci cereri din tabel: *De completat cu rezultatele comenzilor sau cu capturi de ecran.*
+curl -i http://127.0.0.1:8000/api/students/2/
+curl -i http://127.0.0.1:8000/api/students/999/
+curl -i http://127.0.0.1:8000/api/health/
+HTTP/1.1 200 OK
+Date: Sat, 28 Nov 2026 15:46:41 GMT
+Server: WSGIServer CPython/3.15.2
+Content-Type: application/json
+X-Frame-Options: DENY
+Content-Length: 61
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"id": 2, "name": "Radu Ionescu", "program": "IS", "year": 3}HTTP/1.1 404 Not Found
+Date: Sat, 28 Nov 2026 15:46:41 GMT
+Server: WSGIServer CPython/3.15.2
+Content-Type: application/json
+X-Frame-Options: DENY
+Content-Length: 30
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"error": "Student not found"}HTTP/1.1 200 OK
+Date: Sat, 28 Nov 2026 15:46:41 GMT
+Server: WSGIServer CPython/3.15.2
+Content-Type: application/json
+X-Frame-Options: DENY
+Content-Length: 16
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+
+{"status": "ok"}%   
 
 ## E4 — Explicarea soluției
 
