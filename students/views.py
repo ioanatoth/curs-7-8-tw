@@ -8,8 +8,6 @@ STUDENTS = [
 @require_GET
 def student_list(request: HttpRequest) -> JsonResponse:
     return JsonResponse({"students": STUDENTS}, status=200)
-    # Notă: dacă testul existent așteaptă direct o listă JSON în loc de {"students": ...},
-    # folosește: return JsonResponse(STUDENTS, safe=False, status=200)
 
 @require_GET
 def student_detail(request: HttpRequest, student_id: int) -> JsonResponse:
